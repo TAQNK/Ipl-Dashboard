@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-IplDashboardApplication<com.tanishqpal-ipl-dashboard>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.tanishqpal.ipl_dashboard.IplDashboardApplication",
+            "projectName": "com.tanishqpal-ipl-dashboard",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
