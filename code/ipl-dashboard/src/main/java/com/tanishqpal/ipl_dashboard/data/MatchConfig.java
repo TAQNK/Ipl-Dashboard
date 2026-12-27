@@ -1,5 +1,6 @@
 package com.tanishqpal.ipl_dashboard.data;
 
+
 import javax.sql.DataSource;
 
 import org.springframework.batch.core.job.Job;
@@ -14,7 +15,7 @@ import org.springframework.batch.infrastructure.item.file.builder.FlatFileItemRe
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.transaction.PlatformTransactionManager;
 
 import com.tanishqpal.ipl_dashboard.model.Match;
 
@@ -47,10 +48,6 @@ public class MatchConfig {
                 .build();
     }
 
-    @Bean
-    public DataSourceTransactionManager transactionManager(DataSource dataSource) {
-        return new DataSourceTransactionManager(dataSource);
-    }
 
     // listener
     @Bean
@@ -62,7 +59,7 @@ public class MatchConfig {
     }
 
     @Bean
-    public Step step1(JobRepository jobRepository, DataSourceTransactionManager transactionManager,
+    public Step step1(JobRepository jobRepository, PlatformTransactionManager transactionManager,
             FlatFileItemReader<MatchInput> reader, MatchDataProcessor processor, JdbcBatchItemWriter<Match> writer) {
         return new StepBuilder(jobRepository)
                 .<MatchInput, Match>chunk(10)
