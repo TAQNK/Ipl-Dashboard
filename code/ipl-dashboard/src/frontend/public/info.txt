@@ -1,0 +1,14 @@
+
+Hope you enjoy your new logo, here are the people that
+made your beautiful logo happen :)
+font name: kimberley_bl
+font link: https://www.fontspring.com/fonts/typodermic/kimberley
+font author: Typodermic
+font author site: http://typodermicfonts.com/
+Slogan Font: Snickles.ttf
+
+icon designer: Sergey Demushkin
+icon designer link: /creator/mockturtle/
+        
+{"bg-gradient-1":"#F2A041","slogan":"#ffffff","icon":"#ffffff","font":"#ffffff","bg-gradient-0":"#F00079"}
+      

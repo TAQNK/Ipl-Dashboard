@@ -8,4 +8,9 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react() , tailwindcss()],
+  server: {
+  proxy: {
+    "/team": "http://localhost:8081",
+  },
+}
 })

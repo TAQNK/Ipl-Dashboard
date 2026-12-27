@@ -6,11 +6,12 @@ import com.tanishqpal.ipl_dashboard.model.Team;
 import com.tanishqpal.ipl_dashboard.repository.TeamRepository;
 import com.tanishqpal.ipl_dashboard.repository.MatchRepository;
 
-
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
+@CrossOrigin
 public class TeamController {
 
     private final MatchRepository matchRepository;
