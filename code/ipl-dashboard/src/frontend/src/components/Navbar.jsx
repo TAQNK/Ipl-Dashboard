@@ -1,9 +1,12 @@
 import { Heart } from "lucide-react";
+import { useNavigate } from "react-router";
 
 const Navbar = () => {
+  const navigate = useNavigate();
+ 
   return (
     <div className="h-16 flex justify-between px-4 sm:px-6 md:px-8 lg:px-10 bg-transparent absolute top-0 left-0 right-0 z-50">
-      <div className=" flex items-center gap-2 sm:gap-4 p-1 sm:p-2 ">
+      <div className=" flex items-center gap-2 sm:gap-4 p-1 sm:p-2 z-10 cursor-pointer" onClick={()=>navigate("/")}>
         <img src="./cricket-ball-transparent.svg" className="h-[50%]  sm:h-full" />
         <img src="./vector/isolated-monochrome-white.svg" className="h-[50%] sm:h-full" />
       </div>

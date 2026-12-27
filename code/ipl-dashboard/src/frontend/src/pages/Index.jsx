@@ -1,8 +1,13 @@
-import {  ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowRight, CircleXIcon, Cross, CrossIcon, Search } from "lucide-react";
+import { useState , useEffect } from "react";
+import { useNavigate } from "react-router";
 
-const teams = [
-  "Mumbai Indians",
+export const Index = () => {
+  const [teamName , setTeamName]= useState("");
+  const [message , setMessgae] = useState("");
+  const navigate = useNavigate();
+  const teams = [
+    "Mumbai Indians",
   "Pune Warriors",
   "Sunrisers Hyderabad",
   "Gujarat Titans",
@@ -20,136 +25,105 @@ const teams = [
   "Deccan Chargers",
   "Rising Pune Supergiants",
   "Chennai Super Kings",
-];
-
-const subtitles = [
-  "Explore teams, results and match statistics.",
-  "Discover the numbers behind every rivalry.",
-  "Compare team performances at a glance.",
-  "Dive into the latest match insights.",
-];
-
-export const Index = ({ onSearch })=> {
-  const [slide, setSlide] = useState(0);
-  const [query, setQuery] = useState("");
-  const [focused, setFocused] = useState(false);
-  const [message, setMessage] = useState("");
-
- 
-  const matches = query.trim()
-    ? teams.filter((team) =>
-        team.toLowerCase().includes(query.trim().toLowerCase()),
-      )
-    : [];
-
-  function selectTeam(name) {
-    setFocused(false);
-    setQuery(name);
-    setMessage("");
-    onSearch(name);
+  ]
+  const [searchTeams,setSearchTeams] = useState([])
+  useEffect(()=>{
+    let temp = [];
+    if(teamName.trim() !== ""){
+    teams.forEach((team)=> {
+      if(team.toLowerCase().includes(teamName)){
+        temp.push(team);
+      }
+    })
   }
+    setSearchTeams(temp);
+    console.log(searchTeams);
+  },[teamName])
 
-  function submit(event) {
-    event.preventDefault();
-    if (!query.trim()) return;
-    if (matches.length) selectTeam(matches[0]);
-    else setMessage("No matching team found. Try another team name.");
+  const formHandle = () => {
+    if(teamName.trim()!==""){
+      if(isValidTeamName(teamName.toLowerCase())){
+        //send the request
+        
+        navigate(`/teams/${encodeURIComponent(teamName)}`);
+
+      }else{
+        setMessgae("Make sure to use a full team name.")
+      }
+    }else{
+      setMessgae("Field is empty.");
+    }
+
   }
-
+  const isValidTeamName = (teamName) => {
+    return teams.find(team => team.toLowerCase() === teamName);
+  }
   return (
-  
-   <section className=" h-screen flex min-h-[70vh] items-center justify-center overflow-hidden px-5 py-20 text-white">
-     
-     
+    <>
+      {message !== "" ? (<div className=" absolute w-40 bg-white border-2 border-red-800 flex flex-col items-center rounded-[8px] font-medium text-center top-3 left-[45vw] w-14 p-3"><CircleXIcon size={35} stroke="black"/>{message}</div>) : ""}
+    <section className="h-screen flex min-h-[70vh] items-center justify-center overflow-hidden px-5 py-20 text-white">
       <div className="w-full max-w-3xl text-center">
-        <h1 className="mb-3 mt-5 bg-gradient-to-r from-white via-[#ffc5a1] to-[#e9850a] bg-clip-text text-6xl font-extrabold leading-none tracking-tight text-transparent md:text-8xl">
-  IPL Dashboard
-</h1>
-        <p
-          key={slide}
-          className="mb-8 min-h-[3rem] text-base text-slate-200 motion-safe:animate-[ipl-appear_0.55s_ease_both] md:text-xl"
-        >
-          {subtitles[slide]}
+
+        <h1 className="mb-3 mt-5 bg-gradient-to-r from-white via-[#ffc5a1] to-[#f6a139] bg-clip-text text-6xl font-extrabold leading-none tracking-tight text-transparent md:text-8xl">
+          IPL Dashboard
+        </h1>
+
+        <p className="mb-8 min-h-[3rem] text-base text-slate-200 md:text-xl">
+          Explore teams, results and match statistics.
         </p>
-        <div
-          className="relative text-left"
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget))
-              setFocused(false);
-          }}
-        >
-          <form
-            onSubmit={submit}
-            className="flex items-center gap-3 rounded-[28px] border border-white/30 bg-white px-5 py-3 text-slate-600 shadow-2xl focus-within:ring-4 focus-within:ring-[#f6a139]/60"
+
+        {/* Search box */}
+        <form className="flex items-center gap-3 rounded-[28px] border  focus-within:border-3 focus-within:border-amber-700 border-white/30 bg-white px-5 py-3 text-slate-600 shadow-2xl">
+          <Search size={22} />
+
+          <input
+            aria-label="Search IPL teams"
+            placeholder="Search for an IPL team..."
+            name="teamName"
+            value={teamName}
+            onChange={(e)=>{
+
+              setTeamName(e.target.value);
+            }}
+            className="min-w-0 flex-1 bg-transparent py-2 text-base text-slate-900 outline-none placeholder:text-slate-500"
+          />
+
+          <button
+            type="button"
+            aria-label="Search"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#ed1460] to-[#c34825] text-xl text-white transition hover:brightness-110"
+            onClick={formHandle}
           >
-            <svg
-              aria-hidden="true"
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <circle cx="10.5" cy="10.5" r="6.5" />
-              <path d="m16 16 5 5" />
-            </svg>
-            <input
-              aria-label="Search IPL teams"
-              placeholder="Search for an IPL team..."
-              value={query}
-              onFocus={() => setFocused(true)}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setMessage("");
-                setFocused(true);
-              }}
-              onKeyDown={(event) => {
-                if (event.key === "Escape") setFocused(false);
-              }}
-              className="min-w-0 flex-1 bg-transparent py-2 text-base text-slate-900 outline-none placeholder:text-slate-500"
-            />
-            <button
-              type="submit"
-              aria-label="Search"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#ed1460] to-[#c34825] text-xl text-white transition hover:brightness-110"
-            >
-              <ArrowRight />
-            </button>
-          </form>
-          {focused && matches.length > 0 && (
-            <div className="absolute left-0 top-full z-20 mt-2 max-h-60 w-full overflow-auto rounded-2xl bg-white p-2 shadow-xl hide-scrollbar">
-              {matches.map((name) => (
-                <button
-                  type="button"
-                  key={name}
-                  onClick={() => selectTeam(name)}
-                  className="block w-full rounded-xl px-4 py-3 text-left text-slate-900 hover:bg-slate-100 focus-visible:bg-slate-100"
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          )}
-          
-        </div>
+            <ArrowRight />
+          </button>
+        </form>
+
+        {/* Quick search */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           <span className="text-sm text-slate-300">Quick search</span>
-          {["Chennai Super Kings", "Mumbai Indians", "Delhi Capitals"].map(
-            (name) => (
-              <button
-                type="button"
-                key={name}
-                onClick={() => selectTeam(name)}
-                className="rounded-full border border-white/20 bg-white/5 px-3 py-2 text-sm text-slate-100 transition hover:-translate-y-0.5 hover:bg-white/15 motion-reduce:transform-none"
-              >
-                {name}
-              </button>
-            ),
-          )}
+
+          <button className="rounded-full border border-white/20 bg-white/5 px-3 py-2 text-sm text-slate-100 hover:-translate-y-1  hover:border-orange-200" onClick={()=>setTeamName("Chennai Super Kings")}>
+            Chennai Super Kings
+          </button>
+
+          <button className="rounded-full border border-white/20 bg-white/5 px-3 py-2 text-sm text-slate-100 hover:-translate-y-1 hover:border-orange-200" onClick={()=>setTeamName("Mumbai Indians")}>
+            Mumbai Indians
+          </button>
+
+          <button className="rounded-full border border-white/20 bg-white/5 px-3 py-2 text-sm text-slate-100 hover:-translate-y-1 hover:border-orange-200" onClick={()=>setTeamName("Delhi Capitals")}>
+            Delhi Capitals
+          </button>
         </div>
+        {searchTeams.length > 0 ? (<div className=" mt-6 w-full max-h-[200px] bg-amber-50 rounded-[8px] overflow-scroll hide-scrollbar">
+            {searchTeams.map(team =>  (
+                <button className="w-full text-black text-left p-2 cursor-pointer hover:bg-gray-300 " onClick={()=>setTeamName(team)}>
+                  {team}
+                </button>
+              ))}
+        </div>) : ""}
       </div>
     </section>
-  )
-
-}
+    </>
+  
+  );
+};

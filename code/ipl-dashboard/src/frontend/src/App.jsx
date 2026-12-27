@@ -1,14 +1,21 @@
-import MainLayout from "./layouts/MainLayout"
-import { TeamPage } from "./pages/TeamPage"
-import {Index} from "./pages/Index"
+import MainLayout from "./layouts/MainLayout";
+import { TeamPage } from "./pages/TeamPage";
+import { Index } from "./pages/Index";
+import { BrowserRouter, Routes, Route, useNavigate } from "react-router";
 const App = () => {
   return (
-   <>
-   <MainLayout>
-    <Index/>
-   </MainLayout>
-   </>
-  )
-}
+    <BrowserRouter>
+      
+        <Routes>
+          <Route element={<MainLayout/>}>
+           <Route path="/" element={<Index />} />
+          <Route path="/teams/:teamName" element={<TeamPage />} />
+          </Route>
+         
+        </Routes>
+      
+    </BrowserRouter>
+  );
+};
 
-export default App
+export default App;
