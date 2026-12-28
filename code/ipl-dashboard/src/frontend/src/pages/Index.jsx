@@ -31,7 +31,7 @@ export const Index = () => {
     let temp = [];
     if(teamName.trim() !== ""){
     teams.forEach((team)=> {
-      if(team.toLowerCase().includes(teamName)){
+      if(team.toLowerCase().includes(teamName.toLowerCase())){
         temp.push(team);
       }
     })
@@ -69,7 +69,7 @@ export const Index = () => {
         </h1>
 
         <p className="mb-8 min-h-[3rem] text-base text-slate-200 md:text-xl">
-          Explore teams, results and match statistics.
+          Explore teams, results and match statistics. [2008 - 2024]
         </p>
 
         {/* Search box */}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { useParams } from "react-router";
+import { useParams , Link } from "react-router";
 import {
   Trophy,
   Activity,
@@ -8,6 +8,7 @@ import {
   MapPin,
   CalendarDays,
   Award,
+  ArrowUpRight,
 } from "lucide-react";
 
 export const TeamPage = () => {
@@ -17,7 +18,7 @@ export const TeamPage = () => {
 
   useEffect(() => {
     const fetchTeamData = () => {
-      fetch(`/team/${encodeURIComponent(teamName)}`)
+      fetch(`http://localhost:8081/team/${encodeURIComponent(teamName)}`)
         .then((res) => res.json())
         .then((data) => {
           // console.log(data);
@@ -26,7 +27,7 @@ export const TeamPage = () => {
         .catch((err) => console.error(err));
     };
     fetchTeamData();
-  }, []);
+  }, [teamName]);
 
   if (error) return <p>{error}</p>;
 if (!team) return <p className="p-6">Loading team data...</p>;
@@ -163,80 +164,80 @@ if (!team) return <p className="p-6">Loading team data...</p>;
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
-            {team.matches?.map((match, index) => {
-              const hasWinner = Boolean(match.matchWinner);
-              const won = match.matchWinner === team.teamName;
+      {team.matches?.map((match, index) => {
+        const otherTeam = match.team1 === team.teamName ? match.team2 : match.team1;
+        const otherTeamRoute = `/teams/${otherTeam}`;
+        const hasWinner = Boolean(match.matchWinner);
+        const won = match.matchWinner === team.teamName;
 
-              return (
-                <article
-                  key={match.id}
-                  style={{ animationDelay: `${index * 100}ms` }}
-                  className="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-md shadow-slate-200/50 transition-all duration-300 hover:-translate-y-1 hover:border-pink-200 hover:shadow-xl motion-safe:animate-[card-enter_0.6s_ease_both] motion-reduce:transform-none"
-                >
-                  {/* Date and result */}
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 text-sm text-slate-500">
-                      <CalendarDays size={16} />
-                      {match.date}
-                    </div>
+        return (
+          <article
+            key={match.id}
+            style={{ animationDelay: `${index * 100}ms` }}
+            className="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-md shadow-slate-200/50 transition-all duration-300 hover:-translate-y-1 hover:border-pink-200 hover:shadow-xl motion-safe:animate-[card-enter_0.6s_ease_both] motion-reduce:transform-none"
+          >
+            {/* Date and result */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-sm text-slate-500">
+                <CalendarDays size={16} />
+                {match.date}
+              </div>
 
-                    <span
-                      className={`rounded-full px-3 py-1 text-xs font-bold tracking-wide ${
-                        !hasWinner
-                          ? "bg-slate-100 text-slate-600"
-                          : won
-                            ? "bg-emerald-100 text-emerald-700"
-                            : "bg-rose-100 text-rose-700"
-                      }`}
-                    >
-                      {!hasWinner ? "NO RESULT" : won ? "WIN" : "LOSS"}
-                    </span>
-                  </div>
+              <span
+                className={`rounded-full px-3 py-1 text-xs font-bold tracking-wide ${
+                  !hasWinner
+                    ? "bg-slate-100 text-slate-600"
+                    : won
+                      ? "bg-emerald-100 text-emerald-700"
+                      : "bg-rose-100 text-rose-700"
+                }`}
+              >
+                {!hasWinner ? "NO RESULT" : won ? "WIN" : "LOSS"}
+              </span>
+            </div>
 
-                  {/* Teams */}
-                  <div className="my-5 flex flex-wrap items-center gap-3">
-                    <h3 className="text-lg font-bold text-slate-900">
-                      {match.team1}
-                    </h3>
+            {/* Teams */}
+            <div className="my-5 flex flex-wrap items-center gap-3">
+              <h3 className="text-lg font-bold text-slate-900">{team.teamName}</h3>
 
-                    <span className="rounded-lg bg-orange-50 px-2 py-1 text-xs font-bold text-orange-700">
-                      VS
-                    </span>
+              <span className="rounded-lg bg-orange-50 px-2 py-1 text-xs font-bold text-orange-700">
+                VS
+              </span>
 
-                    <h3 className="text-lg font-bold text-slate-900">
-                      {match.team2}
-                    </h3>
-                  </div>
+              <h3 className="text-lg font-bold text-slate-900 ">
+                <Link to={otherTeamRoute} className="flex gap-1 items-center"><span className=""> {otherTeam} </span> <ArrowUpRight/></Link> 
+              </h3>
+            </div>
 
-                  {/* Venue */}
-                  <div className="flex items-start gap-2 text-sm text-slate-500">
-                    <MapPin className="mt-0.5 shrink-0 text-pink-500" size={16} />
-                    <span>{match.venue || "Venue unavailable"}</span>
-                  </div>
+            {/* Venue */}
+            <div className="flex items-start gap-2 text-sm text-slate-500">
+              <MapPin className="mt-0.5 shrink-0 text-pink-500" size={16} />
+              <span>{match.venue || "Venue unavailable"}</span>
+            </div>
 
-                  {/* Winner */}
-                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 text-sm">
-                    <Award size={18} className="text-orange-500" />
+            {/* Winner */}
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 text-sm">
+              <Award size={18} className="text-orange-500" />
 
-                    <span className="text-slate-500">Winner</span>
+              <span className="text-slate-500">Winner</span>
 
-                    <span className="font-semibold text-slate-800">
-                      {match.matchWinner || "No result"}
-                    </span>
-                  </div>
+              <span className="font-semibold text-slate-800">
+                {match.matchWinner || "No result"}
+              </span>
+            </div>
 
-                  {match.playerOfMatch && (
-                    <p className="mt-2 text-sm text-slate-500">
-                      Player of match{" "}
-                      <span className="font-medium text-slate-800">
-                        {match.playerOfMatch}
-                      </span>
-                    </p>
-                  )}
-                </article>
-              );
-            })}
-          </div>
+            {match.playerOfMatch && (
+              <p className="mt-2 text-sm text-slate-500">
+                Player of match{" "}
+                <span className="font-medium text-slate-800">
+                  {match.playerOfMatch}
+                </span>
+              </p>
+            )}
+          </article>
+        );
+      })}
+    </div>
 
           {!team.matches?.length && (
             <p className="rounded-2xl bg-white p-6 text-slate-500 shadow-sm">
