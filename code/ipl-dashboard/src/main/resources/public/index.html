@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/crease.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#192b23" />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem("ipl-mojj-theme");
+        document.documentElement.dataset.theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch (_) {}
+    </script>
+    <meta name="description" content="Explore IPL team records and match history from 2008 to 2024 with IPL Mojj, an independent cricket archive." />
+    <title>IPL Mojj — IPL Cricket Archive</title>
+    <script type="module" crossorigin src="/assets/index-C3nF7-3E.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Ba5U_Eww.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
