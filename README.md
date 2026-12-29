@@ -151,5 +151,5 @@ Team statistics are calculated from historical match records.
 
 ## 👨‍💻 Author
 
-**Tanishq Pal**[tanishqpal.com]
+[**Tanishq Pal**](tanishqpal.com)
 Built with Java, Spring Boot and React.
