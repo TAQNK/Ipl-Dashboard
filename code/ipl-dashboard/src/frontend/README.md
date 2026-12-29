@@ -1,16 +1,29 @@
-# React + Vite
+# IPL Mojj
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An independent IPL cricket archive for exploring team records and season match histories from 2008 to 2024.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Start the existing Spring Boot service on port 8081, then run:
 
-## React Compiler
+    npm install
+    npm run dev
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The frontend calls http://localhost:8081 directly. Set VITE_API_BASE_URL in a local environment file to use a different Spring Boot origin. The backend must allow the frontend origin through CORS. Configure the host to serve index.html for client-side routes.
 
-## Expanding the ESLint configuration
+## Data flow
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Pages request data through services/ipl.js and useResource. The hook cancels stale requests on navigation. Pages pass data and callbacks to focused components through props. There is no global state store. Season selection on team profiles is reflected in the URL.
+
+The existing API provides /team, /team/{name}, and /team/{name}/matches?year=YYYY. The match explorer therefore selects a team and season before fetching. Pagination is client-side within that season. The directory shows names from the previous interface while the service is unavailable. Statistics and match records require the backend.
+
+## Checks
+
+    npm run lint
+    npm run build
+
+## Design
+
+IPL Mojj uses a warm paper background, dark field-green surfaces, lime accents, serif editorial headings and team-colored monograms. The field plan and identity marks are original SVG illustrations. Motion respects reduced-motion preferences.
+
+The public Mobbin landing page provided examples of product discovery. Bencho's filter chips and composed chart previews informed the interaction direction. Kobra's navigation, pagination and skeleton documentation informed the controls. Paid component source was not accessed. OpenUI reference FLW-00008496 was unavailable in this environment.
